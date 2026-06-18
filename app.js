@@ -173,7 +173,7 @@ function renderMenu() {
         <span class="pill">${euro.format(Number(item.price))}</span>
       </header>
       <p>${escapeHtml(item.description)}</p>
-      ${state.accessMode === "customer" ? `<div class="order-actions"><button class="primary-button" data-open-customer-chat="${item.id}" type="button">Falar com vendedor</button><a class="primary-link" href="${whatsappOrderUrl(item.id)}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div>` : ""}
+      ${state.accessMode === "customer" ? `<div class="order-actions"><\<a class="primary-button" href="${whatsappOrderUrl(item.id)}" target="_blank">Pedir no WhatsApp</a><a class="primary-link" href="${whatsappOrderUrl(item.id)}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div>` : ""}
       ${state.accessMode !== "customer" ? `<button class="danger-button" data-delete="menu" data-id="${item.id}" type="button">Remover</button>` : ""}
     </article>
   `).join("") || empty("Nenhum produto cadastrado ainda.");
