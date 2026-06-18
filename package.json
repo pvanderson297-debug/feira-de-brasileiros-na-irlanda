@@ -1,0 +1,13 @@
+{
+  "name": "feira-online-de-brasileiros",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App de feira online com admin, vendedores, clientes, Premium e pedidos via WhatsApp.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

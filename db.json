@@ -1,0 +1,207 @@
+{
+  "state": {
+    "menu": [
+      {
+        "photo": "",
+        "sellerId": "8fc3c7d6-b803-44b5-9f52-2957cdf15ddf",
+        "id": "bfce7a59-fbd9-41ea-94fc-dd1c88409145",
+        "name": "Feijoada completa",
+        "category": "Pratos principais",
+        "price": 7.16,
+        "time": "30 min",
+        "description": "Feijao preto, carnes, arroz, couve, farofa e laranja."
+      },
+      {
+        "photo": "",
+        "sellerId": "8fc3c7d6-b803-44b5-9f52-2957cdf15ddf",
+        "id": "07409a8e-1f72-4fa1-8c62-c717c1a85206",
+        "name": "Picanha acebolada",
+        "category": "Grelhados",
+        "price": 9.43,
+        "time": "25 min",
+        "description": "Picanha fatiada com arroz, fritas, vinagrete e farofa."
+      },
+      {
+        "photo": "",
+        "sellerId": "8fc3c7d6-b803-44b5-9f52-2957cdf15ddf",
+        "id": "f342a029-68c0-4165-83ce-dae876c1d4c6",
+        "name": "Moqueca baiana",
+        "category": "Especiais",
+        "price": 8.01,
+        "time": "35 min",
+        "description": "Peixe ao leite de coco com pimentao, coentro e arroz."
+      },
+      {
+        "photo": "",
+        "sellerId": "8fc3c7d6-b803-44b5-9f52-2957cdf15ddf",
+        "id": "e59487f0-24f2-4e74-8ef2-597027ec691b",
+        "name": "Pao de queijo",
+        "category": "Entradas",
+        "price": 3.01,
+        "time": "12 min",
+        "description": "Porcao com 10 unidades quentinhas."
+      }
+    ],
+    "customers": [
+      {
+        "email": "",
+        "password": "",
+        "id": "e107bc8a-220d-4de9-9ecf-ca96b8edf179",
+        "name": "Ana Souza",
+        "phone": "(11) 98888-1200",
+        "address": "Rua Brasil, 120 - Centro",
+        "notes": "Gosta de pouco sal"
+      },
+      {
+        "email": "",
+        "password": "",
+        "id": "5d10f801-e524-422a-aa39-77245fe67e2c",
+        "name": "Carlos Lima",
+        "phone": "(11) 97777-4500",
+        "address": "Av. Paulista, 900 - Bela Vista",
+        "notes": "Predio azul, apto 42"
+      }
+    ],
+    "promos": [
+      {
+        "id": "ff2ba68b-d151-4d59-8901-c42f65f55ac2",
+        "name": "Combo Brasil",
+        "discount": "15% OFF",
+        "validUntil": "2026-07-15",
+        "description": "Feijoada + pao de queijo + refrigerante."
+      },
+      {
+        "id": "0c15c33c-26eb-4858-9234-e66084637250",
+        "name": "Entrega amiga",
+        "discount": "Frete gratis",
+        "validUntil": "2026-06-30",
+        "description": "Pedidos acima de 25,00 € no bairro."
+      }
+    ],
+    "sellers": [
+      {
+        "role": "Vendedor",
+        "plan": "premium",
+        "id": "f3e11874-5983-4e95-bc2f-9602d485c3a3",
+        "name": "Mariana Costa",
+        "phone": "(11) 96666-0101",
+        "email": "mariana@flavor.test",
+        "pin": "1234"
+      },
+      {
+        "role": "Vendedor",
+        "plan": "free",
+        "id": "8fc3c7d6-b803-44b5-9f52-2957cdf15ddf",
+        "name": "Joao Pereira",
+        "phone": "(11) 95555-0202",
+        "email": "joao@flavor.test",
+        "pin": "4321"
+      },
+      {
+        "role": "Vendedor",
+        "plan": "free",
+        "id": "fe9b17a7-8d45-46d6-b13f-b14591cf536c",
+        "name": "Teste Vendedor",
+        "phone": "(11) 94444-3333",
+        "email": "teste@flavor.test",
+        "pin": "9876"
+      }
+    ],
+    "activeSellerId": "8fc3c7d6-b803-44b5-9f52-2957cdf15ddf",
+    "orders": [
+      {
+        "id": "dcdf7228-261b-4d41-8826-c1a00b510107",
+        "customerId": "e107bc8a-220d-4de9-9ecf-ca96b8edf179",
+        "menuItemId": "bfce7a59-fbd9-41ea-94fc-dd1c88409145",
+        "sellerId": "f3e11874-5983-4e95-bc2f-9602d485c3a3",
+        "quantity": 2,
+        "status": "Preparando",
+        "deliveryFee": 1,
+        "payment": "Transferencia bancaria",
+        "notes": "Caprichar na couve",
+        "createdAt": "2026-06-18T17:28:16.314Z"
+      },
+      {
+        "id": "ccfc7610-876a-42be-8d8f-1a4cb7d96e96",
+        "customerId": "5d10f801-e524-422a-aa39-77245fe67e2c",
+        "menuItemId": "07409a8e-1f72-4fa1-8c62-c717c1a85206",
+        "sellerId": "8fc3c7d6-b803-44b5-9f52-2957cdf15ddf",
+        "quantity": 1,
+        "status": "Saiu para entrega",
+        "deliveryFee": 1.34,
+        "payment": "Transferencia bancaria",
+        "notes": "Levar maquininha",
+        "createdAt": "2026-06-18T17:28:16.314Z"
+      },
+      {
+        "id": "49e96f20-1ea3-492d-87a6-8a99fded8540",
+        "customerId": "e107bc8a-220d-4de9-9ecf-ca96b8edf179",
+        "menuItemId": "e59487f0-24f2-4e74-8ef2-597027ec691b",
+        "sellerId": "f3e11874-5983-4e95-bc2f-9602d485c3a3",
+        "quantity": 1,
+        "status": "Entregue",
+        "deliveryFee": 1,
+        "payment": "Transferencia bancaria",
+        "notes": "",
+        "createdAt": "2026-06-18T17:28:16.314Z"
+      }
+    ],
+    "chats": {
+      "f3e11874-5983-4e95-bc2f-9602d485c3a3": [
+        {
+          "id": "8ea73eed-a13a-4152-8236-bd1bebe0b40e",
+          "from": "loja",
+          "text": "Teste de mensagem no chat do vendedor.",
+          "createdAt": "2026-06-18T17:40:50.380Z"
+        }
+      ],
+      "8fc3c7d6-b803-44b5-9f52-2957cdf15ddf": [
+        {
+          "id": "b8b0d35c-e1ca-4e9e-b5d4-e0a433228c20",
+          "from": "loja",
+          "text": "OI",
+          "createdAt": "2026-06-18T17:57:54.972Z"
+        },
+        {
+          "id": "62a7591e-5e60-46e1-bef5-5fafcb97efe2",
+          "from": "loja",
+          "text": "TUDO BEM",
+          "createdAt": "2026-06-18T17:58:12.435Z"
+        },
+        {
+          "id": "0e895715-6c8d-460c-951f-5e4553826395",
+          "from": "loja",
+          "text": "OI SIM",
+          "createdAt": "2026-06-18T18:01:10.789Z"
+        }
+      ]
+    },
+    "accessMode": "admin",
+    "whatsappRequests": [],
+    "customerChats": [
+      {
+        "id": "bbfafb1f-446a-4c16-a38f-b2c049d775d5",
+        "customerId": "e107bc8a-220d-4de9-9ecf-ca96b8edf179",
+        "sellerId": "8fc3c7d6-b803-44b5-9f52-2957cdf15ddf",
+        "menuItemId": "bfce7a59-fbd9-41ea-94fc-dd1c88409145",
+        "messages": [
+          {
+            "id": "dbf5d4c6-d8ff-4b67-b039-e8a0d765bf32",
+            "from": "customer",
+            "text": "Ola, esse produto esta disponivel para hoje?",
+            "createdAt": "2026-06-18T18:00:18.727Z"
+          },
+          {
+            "id": "cf497ba0-b138-44be-a8a9-03bfcd2b9356",
+            "from": "seller",
+            "text": "Sim, esta disponivel. Pode fazer o pedido pelo WhatsApp.",
+            "createdAt": "2026-06-18T18:01:14.357Z"
+          }
+        ]
+      }
+    ],
+    "activeCustomerId": "e107bc8a-220d-4de9-9ecf-ca96b8edf179",
+    "premiumRequests": []
+  },
+  "updatedAt": "2026-06-18T18:22:41.987Z"
+}

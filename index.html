@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feira Online de brasileiros | Vendas e Delivery</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegacao principal">
+        <div class="brand">
+          <span class="brand-mark">FB</span>
+          <div>
+            <strong>Feira Online de brasileiros</strong>
+            <small>Vendas e Delivery</small>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Secoes">
+          <button class="nav-tab active" data-tab="dashboard" type="button" title="Painel">
+            <span aria-hidden="true">⌂</span><span>Painel</span>
+          </button>
+          <button class="nav-tab" data-tab="menu" type="button" title="Cardapio">
+            <span aria-hidden="true">☰</span><span>Cardapio</span>
+          </button>
+          <button class="nav-tab" data-tab="orders" type="button" title="Pedidos">
+            <span aria-hidden="true">◴</span><span>Pedidos</span>
+          </button>
+          <button class="nav-tab" data-tab="whatsapp" type="button" title="WhatsApp">
+            <span aria-hidden="true">W</span><span>WhatsApp</span>
+          </button>
+          <button class="nav-tab" data-tab="customers" type="button" title="Clientes">
+            <span aria-hidden="true">◎</span><span>Clientes</span>
+          </button>
+          <button class="nav-tab" data-tab="promos" type="button" title="Promocoes">
+            <span aria-hidden="true">%</span><span>Promocoes</span>
+          </button>
+          <button class="nav-tab" data-tab="sellers" type="button" title="Vendedores">
+            <span aria-hidden="true">+</span><span>Vendedores</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <label class="seller-switch">Entrar como<select id="accessMode"><option value="admin">Administrador</option><option value="seller">Vendedor</option><option value="customer">Cliente</option></select></label>
+          <label class="seller-switch customer-picker">Cliente ativo<select id="activeCustomer"></select></label>
+          <label class="seller-switch seller-picker">Vendedor ativo<select id="activeSeller"></select></label>
+          <small>Dados salvos neste navegador</small>
+          <button id="resetData" class="ghost-button" type="button">Restaurar exemplo</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="hero">
+          <img src="./assets/brazilian-food-hero.png" alt="Pratos brasileiros em uma mesa" />
+          <div class="hero-content">
+            <p>Restaurante brasileiro</p>
+            <h1>Controle suas vendas, entregas e promocoes em um so lugar.</h1>
+          </div>
+        </section>
+
+        <section id="dashboard" class="tab-panel active">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Hoje</p>
+              <h2>Painel de vendas</h2>
+            </div>
+            <button class="primary-button" data-open-order type="button">+ Novo pedido</button>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric">
+              <span>Faturamento</span>
+              <strong id="revenueMetric">0,00 €</strong>
+            </article>
+            <article class="metric">
+              <span>Pedidos abertos</span>
+              <strong id="openOrdersMetric">0</strong>
+            </article>
+            <article class="metric">
+              <span>Clientes cadastrados</span>
+              <strong id="customerMetric">0</strong>
+            </article>
+            <article class="metric">
+              <span>Promocoes ativas</span>
+              <strong id="promoMetric">0</strong>
+            </article>
+            <article class="metric">
+              <span>Vendedores</span>
+              <strong id="sellerMetric">0</strong>
+            </article>
+            <article class="metric">
+              <span>Aguardando aprovacao</span>
+              <strong id="pendingWhatsappMetric">0</strong>
+            </article>
+            <article class="metric">
+              <span>Seja Premium</span>
+              <strong id="premiumPlanMetric" class="compact-metric">Pague 6,99 €/mes</strong>
+              <small id="premiumRevenueMetric">Receita atual: 0,00 €</small>
+            </article>
+          </div>
+
+          <div class="split-layout">
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Pedidos recentes</h3>
+                <button class="icon-button" data-open-order type="button" title="Adicionar pedido">+</button>
+              </div>
+              <div id="recentOrders" class="stack-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Mais vendidos</h3>
+              </div>
+              <div id="topItems" class="rank-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="menu" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Cadastro</p>
+              <h2>Cardapio</h2>
+            </div>
+          </div>
+          <form id="menuForm" class="form-grid">
+            <label>Nome do prato<input name="name" required placeholder="Ex: Feijoada completa" /></label>
+            <label>Categoria<input name="category" required placeholder="Ex: Pratos principais" /></label>
+            <label>Preco em euro<input name="price" required type="number" min="0" step="0.01" placeholder="9.90" /></label>
+            <label>Tempo<input name="time" required placeholder="Ex: 25 min" /></label>
+            <label>Vendedor<select name="sellerId" required></select></label>
+            <label class="wide">Descricao<input name="description" required placeholder="Resumo curto do prato" /></label>
+            <label class="wide">Foto do produto<input name="photo" type="file" accept="image/*" /></label>
+            <button class="primary-button" type="submit">Adicionar prato</button>
+          </form>
+          <div id="menuList" class="cards-grid"></div>
+        </section>
+
+        <section id="orders" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Delivery</p>
+              <h2>Pedidos</h2>
+            </div>
+            <button class="primary-button" data-open-order type="button">+ Novo pedido</button>
+          </div>
+          <div id="orderColumns" class="order-board"></div>
+        </section>
+
+        <section id="whatsapp" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Pedidos recebidos</p>
+              <h2>Aprovacao do WhatsApp</h2>
+            </div>
+          </div>
+          <form id="whatsappForm" class="form-grid">
+            <label>Cliente<select name="customerId" required></select></label>
+            <label>Produto<select name="menuItemId" required></select></label>
+            <label>Quantidade<input name="quantity" required type="number" min="1" value="1" /></label>
+            <label>Entrega<input name="deliveryFee" type="number" min="0" step="0.01" value="6" /></label>
+            <label>Vendedor responsavel<select name="sellerId" required></select></label>
+            <label>Pagamento<select name="payment"><option>Transferencia bancaria</option><option>Cartao</option><option>Dinheiro</option></select></label>
+            <label class="wide">Mensagem do WhatsApp<input name="message" required placeholder="Cole o pedido recebido pelo WhatsApp" /></label>
+            <button class="primary-button" type="submit">Receber pedido</button>
+          </form>
+          <div class="approval-layout">
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Fila para aprovar</h3>
+              </div>
+              <div id="whatsappInbox" class="stack-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Fluxo</h3>
+              </div>
+              <div class="flow-list">
+                <div><strong>Cadastro no app</strong><p>Cliente e vendedor sao criados aqui.</p></div>
+                <div><strong>Pedido pelo WhatsApp</strong><p>O pedido chega por mensagem e entra nesta fila.</p></div>
+                <div><strong>Aprovacao no app</strong><p>So vira pedido oficial quando for aprovado aqui.</p></div>
+                <div><strong>Vendedor individual</strong><p>Cada pedido fica ligado ao vendedor responsavel.</p></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="customers" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Conta de cliente</p>
+              <h2>Cadastro de clientes</h2>
+            </div>
+          </div>
+          <form id="customerForm" class="form-grid">
+            <label>Nome<input name="name" required placeholder="Nome do cliente" /></label>
+            <label>Telefone<input name="phone" required placeholder="(00) 00000-0000" /></label>
+            <label>E-mail<input name="email" required type="email" placeholder="cliente@email.com" /></label>
+            <label>Senha do cliente<input name="password" required minlength="4" maxlength="20" type="password" placeholder="Senha de acesso" /></label>
+            <label class="wide">Endereco<input name="address" required placeholder="Rua, numero, bairro" /></label>
+            <label>Observacao<input name="notes" placeholder="Preferencias ou referencia" /></label>
+            <button class="primary-button" type="submit">Cadastrar cliente</button>
+          </form>
+          <div id="customerList" class="cards-grid"></div>
+        </section>
+
+        <section id="promos" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Marketing</p>
+              <h2>Promocoes</h2>
+            </div>
+          </div>
+          <form id="promoForm" class="form-grid">
+            <label>Nome<input name="name" required placeholder="Ex: Combo Brasil" /></label>
+            <label>Desconto<input name="discount" required placeholder="Ex: 15% OFF" /></label>
+            <label>Validade<input name="validUntil" required type="date" /></label>
+            <label class="wide">Descricao<input name="description" required placeholder="O que esta incluso" /></label>
+            <button class="primary-button" type="submit">Criar promocao</button>
+          </form>
+          <div id="promoList" class="cards-grid"></div>
+        </section>
+
+        <section id="sellers" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Equipe</p>
+              <h2>Cadastro de vendedores</h2>
+            </div>
+          </div>
+          <form id="sellerForm" class="form-grid">
+            <label>Nome<input name="name" required placeholder="Nome do vendedor" /></label>
+            <label>WhatsApp<input name="phone" required placeholder="(00) 00000-0000" /></label>
+            <label>E-mail<input name="email" required type="email" placeholder="vendedor@email.com" /></label>
+            <label>Senha do vendedor<input name="pin" required minlength="4" maxlength="20" type="password" placeholder="Senha de acesso" /></label>
+            <label>Funcao<select name="role"><option>Vendedor</option><option>Entregador</option><option>Gerente</option></select></label>
+            <label>Plano<select name="plan"><option value="free">Gratis - 5 postagens</option><option value="premium">Premium - 6,99 €/mes</option></select></label>
+            <button class="primary-button" type="submit">Cadastrar vendedor</button>
+          </form>
+          <div id="sellerList" class="cards-grid"></div>
+          <article class="panel chat-panel admin-only">
+            <div class="panel-title">
+              <h3>Chat do vendedor</h3>
+              <label>Vendedor<select id="chatSeller"></select></label>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="chat-form">
+              <input name="message" required placeholder="Escreva uma mensagem para este vendedor" />
+              <button class="primary-button" type="submit">Enviar</button>
+            </form>
+          </article>
+          <article class="panel chat-panel admin-only">
+            <div class="panel-title">
+              <h3>Pedidos de Premium</h3>
+            </div>
+            <div class="bank-details">
+              <strong>Pagamento por transferencia</strong>
+              <p>O vendedor so vira Premium depois que voce confirmar o pagamento de 6,99 €/mes.</p>
+              <p>IBAN: PT50 0000 0000 0000 0000 0000 0</p>
+              <p>Referencia: nome do vendedor + Premium</p>
+            </div>
+            <div id="premiumRequests" class="stack-list"></div>
+          </article>
+          <article class="panel chat-panel">
+            <div class="panel-title">
+              <h3>Conversas com clientes</h3>
+            </div>
+            <div id="customerChats" class="chat-messages"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="orderDialog">
+      <form id="orderForm" method="dialog" class="modal-form">
+        <div class="modal-head">
+          <h2>Novo pedido</h2>
+          <button class="icon-button" value="cancel" type="button" data-close-dialog title="Fechar">×</button>
+        </div>
+        <label>Cliente<select name="customerId" required></select></label>
+        <label>Item<select name="menuItemId" required></select></label>
+        <label>Quantidade<input name="quantity" required type="number" min="1" value="1" /></label>
+        <label>Entrega<input name="deliveryFee" type="number" min="0" step="0.01" value="6" /></label>
+        <label>Vendedor<select name="sellerId" required></select></label>
+        <label>Pagamento<select name="payment"><option>Transferencia bancaria</option><option>Cartao</option><option>Dinheiro</option></select></label>
+        <label>Observacao<input name="notes" placeholder="Sem cebola, troco, ponto de referencia..." /></label>
+        <button class="primary-button" type="submit">Salvar pedido</button>
+      </form>
+    </dialog>
+
+    <dialog id="customerChatDialog">
+      <form id="customerChatForm" method="dialog" class="modal-form">
+        <div class="modal-head">
+          <h2>Falar com vendedor</h2>
+          <button class="icon-button" value="cancel" type="button" data-close-customer-chat title="Fechar">x</button>
+        </div>
+        <input type="hidden" name="menuItemId" />
+        <label>Cliente<select name="customerId" required></select></label>
+        <label>Produto<input name="productName" readonly /></label>
+        <label>Mensagem<input name="message" required placeholder="Escreva sua pergunta para o vendedor" /></label>
+        <button class="primary-button" type="submit">Enviar mensagem</button>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
